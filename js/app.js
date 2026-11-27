@@ -41,6 +41,11 @@
     return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   }
   function nomeCompleto(a) { return (a.nome ? a.nome + ' ' : '') + a.cognome; }
+  // etichette dei due lati: "Fronte"/"Retro" oppure personalizzate (es. "Foglio 1"/"Foglio 2")
+  function etichetta(a, lato) {
+    if (a.etichette) return a.etichette[lato === 'fronte' ? 0 : 1];
+    return lato === 'fronte' ? 'Fronte' : 'Retro';
+  }
   function circolare(i) { var n = artisti.length; return ((i % n) + n) % n; }
   function durataCss(nome, predefinita) {
     var v = getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
@@ -156,9 +161,10 @@
     img.sizes = SIZES;
     img.srcset = srcset(lato);
     img.src = lato.mini;
-    img.alt = nomeLato + ' della cartolina di ' + nomeCompleto(a);
+    img.alt = nomeLato + " – opera di " + nomeCompleto(a);
+    figura.querySelector('.etichetta-lato').textContent = nomeLato;
     figura.querySelector('.cartolina-carta').setAttribute('aria-label',
-      'Apri a schermo intero il ' + nomeLato.toLowerCase() + ' della cartolina di ' + nomeCompleto(a));
+      'Apri a schermo intero: ' + nomeLato + ', opera di ' + nomeCompleto(a));
   }
 
   function scriviNome(a) {
@@ -173,8 +179,8 @@
   function mostra(i) {
     var a = artisti[i];
     indice = i;
-    impostaLato(el.imgFronte, el.cartFronte, a.fronte, a, 'Fronte');
-    impostaLato(el.imgRetro, el.cartRetro, a.retro, a, 'Retro');
+    impostaLato(el.imgFronte, el.cartFronte, a.fronte, a, etichetta(a, 'fronte'));
+    impostaLato(el.imgRetro, el.cartRetro, a.retro, a, etichetta(a, 'retro'));
     el.foglio.style.setProperty('--somma', (a.fronte.w / a.fronte.h + a.retro.w / a.retro.h).toFixed(4));
     scriviNome(a);
     el.contatore.textContent = (i + 1) + ' / ' + artisti.length;
@@ -483,16 +489,16 @@
   }
   function caricaLatoLightbox() {
     var a = artisti[indice], dati = a[lb.lato];
-    var nomeLato = lb.lato === 'fronte' ? 'Fronte' : 'Retro';
+    var nomeLato = etichetta(a, lb.lato);
     el.lbTitolo.textContent = nomeLato + ' · ' + nomeCompleto(a);
-    el.lbImg.alt = nomeLato + ' della cartolina di ' + nomeCompleto(a);
+    el.lbImg.alt = nomeLato + ' – opera di ' + nomeCompleto(a);
     el.lbImg.src = dati.mini;                 // subito la versione leggera...
     var grande = new Image();                 // ...poi quella ad alta risoluzione
     grande.onload = function () { if (artisti[indice][lb.lato] === dati) el.lbImg.src = dati.src; };
     grande.src = dati.src;
-    var altro = lb.lato === 'fronte' ? 'retro' : 'fronte';
-    el.lbPrec.setAttribute('aria-label', 'Mostra il ' + altro);
-    el.lbSucc.setAttribute('aria-label', 'Mostra il ' + altro);
+    var altro = etichetta(a, lb.lato === 'fronte' ? 'retro' : 'fronte');
+    el.lbPrec.setAttribute('aria-label', 'Mostra: ' + altro);
+    el.lbSucc.setAttribute('aria-label', 'Mostra: ' + altro);
     impaginaLightbox(dati);
   }
   function impaginaLightbox(dati) {

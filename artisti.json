@@ -360,24 +360,6 @@
   }
  },
  {
-  "id": "col-mabi",
-  "cognome": "Col",
-  "nome": "Mabi",
-  "icona": "img/col-mabi-icona.webp",
-  "fronte": {
-   "src": "img/col-mabi-fronte.webp",
-   "mini": "img/col-mabi-fronte-mini.webp",
-   "w": 1221,
-   "h": 2000
-  },
-  "retro": {
-   "src": "img/col-mabi-retro.webp",
-   "mini": "img/col-mabi-retro-mini.webp",
-   "w": 2000,
-   "h": 1188
-  }
- },
- {
   "id": "de-luca-giorgio",
   "cognome": "De Luca",
   "nome": "Giorgio",
@@ -667,6 +649,24 @@
   }
  },
  {
+  "id": "col-mabi",
+  "cognome": "Mabi Col",
+  "nome": "",
+  "icona": "img/col-mabi-icona.webp",
+  "fronte": {
+   "src": "img/col-mabi-fronte.webp",
+   "mini": "img/col-mabi-fronte-mini.webp",
+   "w": 1221,
+   "h": 2000
+  },
+  "retro": {
+   "src": "img/col-mabi-retro.webp",
+   "mini": "img/col-mabi-retro-mini.webp",
+   "w": 2000,
+   "h": 1188
+  }
+ },
+ {
   "id": "maggi-daniela",
   "cognome": "Maggi",
   "nome": "Daniela",
@@ -863,6 +863,28 @@
    "mini": "img/romanin-sabina-retro-mini.webp",
    "w": 2000,
    "h": 1182
+  }
+ },
+ {
+  "id": "romeo-claudio",
+  "cognome": "Romeo",
+  "nome": "Claudio",
+  "etichette": [
+   "Foglio 1",
+   "Foglio 2"
+  ],
+  "icona": "img/romeo-claudio-icona.webp",
+  "fronte": {
+   "src": "img/romeo-claudio-fronte.webp",
+   "mini": "img/romeo-claudio-fronte-mini.webp",
+   "w": 1194,
+   "h": 896
+  },
+  "retro": {
+   "src": "img/romeo-claudio-retro.webp",
+   "mini": "img/romeo-claudio-retro-mini.webp",
+   "w": 1195,
+   "h": 896
   }
  },
  {
